@@ -1,0 +1,403 @@
+/**
+ * House of Flo — Point of sale (pos/ at site root; admin-styled UI)
+ * Load after theme.css. Uses --hof-* tokens with sensible fallbacks if missing.
+ */
+
+body.hof-admin-no-nav .hof-admin-logo-row {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.hof-admin-pos {
+    --pos-radius: var(--hof-radius-sm, 10px);
+    --pos-card-bg: var(--hof-bg-soft, #f6f3ed);
+    --pos-ticket-bg: var(--hof-bg-elevated, #faf8f4);
+    --pos-border: var(--hof-border, rgba(28, 24, 18, 0.12));
+    --pos-text: var(--hof-text, #2c2820);
+    --pos-muted: var(--hof-muted, #6b6560);
+    --pos-heading: var(--hof-heading, #1a1814);
+    --pos-gold: var(--hof-gold-bright, #9a7324);
+    --pos-white: var(--hof-white, #fff);
+    font-family: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--pos-text);
+    max-width: 1400px;
+}
+
+.hof-admin-pos .hof-pos-page-title {
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    color: var(--pos-gold);
+    margin: 0 0 10px;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hof-admin-pos .hof-pos-page-title .fa-cash-register {
+    font-size: 0.85em;
+    opacity: 0.9;
+}
+
+.hof-admin-pos .hof-pos-intro {
+    color: var(--pos-muted);
+    margin: 0 0 24px;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    max-width: 62ch;
+}
+
+.hof-admin-pos .hof-pos-empty-hint {
+    color: var(--pos-muted);
+}
+
+.hof-admin-pos .hof-pos-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+@media (min-width: 960px) {
+    .hof-admin-pos .hof-pos-layout {
+        grid-template-columns: 1fr minmax(320px, 400px);
+        gap: 32px;
+    }
+}
+
+.hof-admin-pos .hof-pos-catalog {
+    min-width: 0;
+}
+
+.hof-admin-pos .hof-pos-catalog-head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    background: var(--hof-bg, #f0ebe3);
+    border-bottom: 1px solid var(--pos-border);
+}
+
+.hof-admin-pos .hof-pos-catalog .hof-admin-section-title {
+    margin-bottom: 10px;
+    font-size: 1.15rem;
+}
+
+.hof-admin-pos .hof-pos-search {
+    width: 100%;
+    max-width: 420px;
+    padding: 12px 16px;
+    border: 1px solid var(--pos-border);
+    border-radius: var(--pos-radius);
+    background: var(--pos-white);
+    color: var(--pos-text);
+    font-family: inherit;
+    font-size: 1rem;
+    box-shadow: 0 1px 2px rgba(28, 24, 18, 0.04);
+}
+
+.hof-admin-pos .hof-pos-search:focus {
+    outline: none;
+    border-color: var(--hof-gold-muted, #c9a227);
+    box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.15);
+}
+
+.hof-admin-pos .hof-pos-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.hof-admin-pos .hof-pos-product-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--pos-border);
+    border-radius: var(--hof-radius, 14px);
+    background: var(--pos-card-bg);
+    padding: 16px;
+    transition: box-shadow 0.2s var(--hof-ease, ease), transform 0.2s var(--hof-ease, ease);
+    box-shadow: 0 2px 8px rgba(28, 24, 18, 0.06);
+}
+
+.hof-admin-pos .hof-pos-product-card:hover {
+    box-shadow: var(--hof-shadow, 0 12px 40px rgba(28, 24, 18, 0.1));
+    transform: translateY(-1px);
+}
+
+.hof-admin-pos .hof-pos-product-media {
+    margin: -16px -16px 12px -16px;
+    border-radius: var(--hof-radius, 14px) var(--hof-radius, 14px) 0 0;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: var(--pos-white);
+    border-bottom: 1px solid var(--pos-border);
+}
+
+.hof-admin-pos .hof-pos-product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hof-admin-pos .hof-pos-product-ph {
+    min-height: 140px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: var(--pos-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.hof-admin-pos .hof-pos-product-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.hof-admin-pos .hof-pos-product-name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.12rem;
+    color: var(--pos-heading);
+    margin: 0 0 8px;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+.hof-admin-pos .hof-pos-product-price {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--pos-gold);
+    margin: 0 0 14px;
+    letter-spacing: 0.02em;
+}
+
+.hof-admin-pos .hof-pos-add-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 4px;
+}
+
+.hof-admin-pos .hof-pos-add-qty {
+    width: 56px;
+    padding: 10px 8px;
+    border: 1px solid var(--pos-border);
+    border-radius: var(--pos-radius);
+    background: var(--pos-white);
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.hof-admin-pos .hof-pos-add-btn {
+    margin-top: 0 !important;
+    flex: 1;
+    min-width: 100px;
+    padding: 11px 18px !important;
+    font-size: 0.7rem !important;
+    letter-spacing: 0.12em !important;
+    border-radius: 999px !important;
+    background: linear-gradient(135deg, #d4b44a 0%, #a67c1a 100%) !important;
+    color: #12100a !important;
+    border: none !important;
+    box-shadow: 0 8px 24px rgba(201, 162, 39, 0.28) !important;
+    cursor: pointer;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 6px !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.hof-admin-pos .hof-pos-add-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px rgba(201, 162, 39, 0.35) !important;
+}
+
+.hof-admin-pos .hof-pos-ticket {
+    border: 1px solid var(--pos-border);
+    border-radius: var(--hof-radius, 14px);
+    padding: 22px 22px 24px;
+    background: var(--pos-ticket-bg);
+    box-shadow: var(--hof-shadow, 0 8px 32px rgba(28, 24, 18, 0.08));
+}
+
+.hof-admin-pos .hof-pos-ticket .hof-admin-section-title {
+    margin-top: 0;
+    margin-bottom: 4px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--pos-border);
+}
+
+.hof-admin-pos .hof-pos-cart-empty {
+    color: var(--pos-muted);
+    margin-top: 16px;
+    font-size: 0.92rem;
+}
+
+.hof-admin-pos .hof-pos-table-wrap {
+    overflow-x: auto;
+    margin-top: 14px;
+    border-radius: var(--pos-radius);
+    border: 1px solid var(--pos-border);
+    background: var(--pos-white);
+}
+
+.hof-admin-pos .hof-pos-table-wrap .hof-table {
+    margin: 0;
+    font-size: 0.86rem;
+}
+
+.hof-admin-pos .hof-pos-table-wrap .hof-table th {
+    background: var(--pos-card-bg);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--pos-muted);
+}
+
+.hof-admin-pos .hof-pos-th-img {
+    width: 56px;
+}
+
+.hof-admin-pos .hof-pos-line-img {
+    width: 56px;
+    vertical-align: middle;
+}
+
+.hof-admin-pos .hof-pos-line-thumb {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: var(--pos-radius);
+    border: 1px solid var(--pos-border);
+    display: block;
+}
+
+.hof-admin-pos .hof-pos-line-thumb-ph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--pos-radius);
+    border: 1px dashed var(--pos-border);
+    font-size: 0.65rem;
+    color: var(--pos-muted);
+}
+
+.hof-admin-pos .hof-pos-subtotal {
+    margin-top: 18px;
+    font-size: 1.1rem;
+    color: var(--pos-heading);
+    padding-top: 12px;
+    border-top: 1px solid var(--pos-border);
+}
+
+.hof-admin-pos .hof-pos-line-qty {
+    width: 60px;
+    padding: 8px 10px;
+    border: 1px solid var(--pos-border);
+    border-radius: var(--pos-radius);
+    font-size: 0.88rem;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.hof-admin-pos .hof-pos-btn-compact {
+    padding: 6px 12px !important;
+    font-size: 0.72rem !important;
+    border-radius: var(--pos-radius) !important;
+    vertical-align: middle;
+}
+
+.hof-admin-pos .hof-pos-clear-cart {
+    margin-top: 12px;
+}
+
+.hof-admin-pos .hof-pos-checkout-form {
+    margin-top: 22px;
+    padding-top: 8px;
+    border-top: 1px solid var(--pos-border);
+}
+
+.hof-admin-pos .hof-pos-checkout-form label {
+    margin-top: 12px;
+}
+
+.hof-admin-pos .hof-pos-checkout-form label:first-of-type {
+    margin-top: 0;
+}
+
+.hof-admin-pos .hof-pos-checkout-form .hof-btn {
+    margin-top: 20px;
+    width: 100%;
+    justify-content: center;
+    max-width: 320px;
+}
+
+.hof-admin-pos .hof-pos-customer-fieldset {
+    border: 1px solid var(--pos-border);
+    border-radius: var(--pos-radius);
+    padding: 16px 18px 18px;
+    margin: 0 0 18px;
+    background: var(--pos-card-bg);
+}
+
+.hof-admin-pos .hof-pos-legend {
+    padding: 0 10px;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pos-muted);
+    font-weight: 600;
+}
+
+.hof-admin-pos .hof-pos-customer-panel {
+    margin-top: 14px;
+}
+
+.hof-admin-pos .hof-pos-customer-panel[hidden] {
+    display: none !important;
+}
+
+.hof-admin-pos .hof-pos-checkout-form select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--pos-border);
+    border-radius: var(--pos-radius);
+    background: var(--pos-white);
+    color: var(--pos-text);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.hof-admin-pos .hof-pos-checkout-form input[type="text"],
+.hof-admin-pos .hof-pos-checkout-form input[type="email"] {
+    width: 100%;
+}
+
+.hof-admin-pos .hof-pos-done-banner {
+    margin-bottom: 18px;
+}
+
+.hof-admin-pos .hof-form-check {
+    margin-top: 10px;
+}
+
+.hof-admin-pos .hof-alert {
+    border-radius: var(--pos-radius);
+}

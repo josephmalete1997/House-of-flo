@@ -1,0 +1,31 @@
+# House of Flo — extensionless PHP URLs (requires AllowOverride + mod_rewrite)
+
+<IfModule mod_negotiation.c>
+    Options -MultiViews
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # If the site is in a subfolder (e.g. http://localhost/house%20of%20flo/),
+    # uncomment the next line and set the URL path to that folder:
+    # RewriteBase /house%20of%20flo/
+
+    # Do not rewrite real files or directories (css, images, admin/, etc.)
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # /page → page.php when that file exists (legacy direct scripts, e.g. store.php)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.+)$ $1.php [L,QSA]
+
+    # Pretty public routes (shop, cart, …) → index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+DirectoryIndex index.php index.html

@@ -1,0 +1,2 @@
+# Deny web access to SQLite and other data files (Apache)
+Require all denied
